@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知命才能掌運｜姓名學 Rap｜Suno 創作</title>
+<meta name="description" content="一首姓名學 Rap：不用改名換姓，只要正知正見，知命才能掌運。水墨竹林插畫像 KTV 螢幕一樣輪播，歌詞在底下跟著唱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0d0b08;color:#f0e8d8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.7;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;word-break:keep-all;line-break:strict}
+a{color:#f2c14e}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+header{background:#000;color:#f7ead0;padding:56px 0 48px;border-bottom:6px solid #c9a24b}
+header .kicker{color:#f2c14e;font-size:22px;letter-spacing:.14em}
+header h1{font-size:clamp(38px,5vw,60px);line-height:1.25;margin:12px 0;color:#fff8e6}header h1 a{display:block;color:inherit;text-decoration:none;cursor:pointer}
+header p{max-width:860px;color:#d8cfb8;font-size:22px}
+header .back{display:inline-block;margin-top:18px;color:#f2c14e;font-size:21px}
+main{padding:40px 0 72px}
+.badge{display:inline-block;background:#e8734a;color:#fff;border-radius:999px;padding:6px 20px;font-size:21px;font-weight:700;margin-bottom:20px}
+.screen{background:#171310;border:3px solid #c9a24b;border-radius:18px;box-shadow:6px 6px 0 rgba(201,162,75,.9);overflow:hidden}
+.car-view{position:relative;aspect-ratio:4/3;background:#000}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#fff8e6;padding:48px 24px 18px}
+.slide figcaption b{display:block;font-family:"Noto Serif TC",serif;font-size:30px}
+.slide figcaption span{font-size:21px;color:#f2c14e}
+.car-bar{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.car-btn{border:3px solid #c9a24b;border-radius:50%;width:48px;height:48px;font-size:22px;background:#171310;color:#f2c14e;cursor:pointer;flex:none}
+.cdots{display:flex;gap:10px;margin:0 auto}
+.cdot{width:16px;height:16px;border-radius:50%;border:2px solid #c9a24b;background:#171310;cursor:pointer;padding:0}
+.cdot.on{background:#f2c14e}
+.car-count{font-size:20px;font-weight:700;white-space:nowrap;color:#f0e8d8}
+.lyric{background:#171310;border:3px solid #c9a24b;border-radius:18px;box-shadow:6px 6px 0 rgba(201,162,75,.9);padding:26px 30px;margin-top:28px}
+.lyric h2{font-size:32px;margin:0 0 6px;color:#fff8e6}
+.lyric .sub{color:#b8a888;font-size:20px;margin:0 0 14px}
+.audio{width:100%;height:54px;display:block}
+.ktv-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
+.btn{border:3px solid #c9a24b;border-radius:999px;background:#f2c14e;color:#1a1206;padding:10px 22px;font-size:21px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#171310;color:#f2c14e}
+.btn.sm{padding:7px 16px;font-size:20px}
+.ktv-time{font-size:21px;font-weight:700;min-width:130px}
+.ktv-hint{font-size:20px;color:#b8a888;margin:4px 0 12px}
+.ktv-box{position:relative;height:440px;overflow-y:auto;padding:150px 6px 170px;scrollbar-width:thin;border-top:2px solid #3a2f1d}
+.kl{display:block;width:fit-content;max-width:100%;font-size:26px;font-weight:700;line-height:1.7;white-space:normal;--p:0%;background:linear-gradient(90deg,#f2c14e var(--p),rgba(240,232,216,.45) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;cursor:pointer;overflow-wrap:break-word}
+.kl.gap{margin-top:22px}
+.kl.on{font-size:30px}
+.nw{white-space:nowrap}
+.copy-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+footer{background:#000;color:#f7ead0;padding:48px 0 64px;border-top:6px solid #c9a24b}
+footer .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.3;margin:0 0 20px;color:#fff8e6}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:21px}
+footer a{color:#f2c14e}
+@media (max-width:900px){.ktv-box{height:380px;padding:120px 4px 140px}.kl{font-size:22px}.kl.on{font-size:25px}body{font-size:21px}.slide figcaption b{font-size:24px}header h1{font-size:30px}header .kicker{font-size:20px;letter-spacing:.08em}}
+@media (max-width:560px){body{word-break:normal;overflow-wrap:anywhere}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <div class="kicker">Suno 創作 · by @bymway7</div>
+    <h1><a href="#top">知命才能掌運</a></h1>
+    <p>一首姓名學 Rap：不用改名換姓，只要<span class="nw">正知正見</span>——知命，才能掌運。水墨竹林插畫像 KTV 螢幕一樣輪播，歌詞在底下跟著唱，唱到哪裡、顏色就亮到哪裡。</p>
+    <a class="back" href="https://www.bymyway.com/" target="_blank" rel="noopener">← 回到大樹教練官網</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <span class="badge">姓名學 Rap · <span class="nw">2:56</span></span>
+    <div class="screen" id="carousel">
+      <div class="car-view" id="carView">
+        <figure class="slide on" data-i="0"><img data-slot="IMG-001" src="images/IMG-001.webp" alt="竹林聚光水墨插畫，黑底金光竹影" width="1000" height="750" loading="eager"><figcaption><b>竹林聚光</b><span>別以為換個名字就能開外掛 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="1"><img data-slot="IMG-002" src="images/IMG-002.webp" alt="衣架與圓鏡水墨插畫，竹影映在牆上" width="1000" height="750" loading="lazy"><figcaption><b>換件新衣服</b><span>為什麼？因為那叫換件新衣服 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="2"><img data-slot="IMG-003" src="images/IMG-003.webp" alt="迷宮水墨插畫，小小身影在中央" width="1000" height="750" loading="lazy"><figcaption><b>迷信裡打轉</b><span>別在迷信裡打轉，撞得頭破血流 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="3"><img data-slot="IMG-004" src="images/IMG-004.webp" alt="彎路山景水墨插畫，遠方一盞燈" width="1000" height="750" loading="lazy"><figcaption><b>彎路被困</b><span>少走人生的彎路，別再原地被困 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="4"><img data-slot="IMG-005" src="images/IMG-005.webp" alt="竹天線發出金色電波水墨插畫" width="1000" height="750" loading="lazy"><figcaption><b>天線</b><span>生來的名字，就是你今生的天線 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="5"><img data-slot="IMG-006" src="images/IMG-006.webp" alt="竹葉間一盞金色燈籠水墨插畫" width="1000" height="750" loading="lazy"><figcaption><b>點燃內心的光</b><span>知命才能掌運，點燃內心的光 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="6"><img data-slot="IMG-007" src="images/IMG-007.webp" alt="毛筆與伸出的手水墨插畫，金光在中間" width="1000" height="750" loading="lazy"><figcaption><b>真心熱愛</b><span>如果是真心熱愛，用得順手習慣 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+        <figure class="slide" data-i="7"><img data-slot="IMG-008" src="images/IMG-008.webp" alt="竹林晨光水墨插畫，石板路通向金光" width="1000" height="750" loading="lazy"><figcaption><b>知命掌運</b><span>頻率調對了，當下就是起點 · 場景插圖示意、非實拍照片</span></figcaption></figure>
+      </div>
+      <div class="car-bar">
+        <button class="car-btn" id="prevBtn" type="button" aria-label="上一張">‹</button>
+        <div class="cdots" id="carDots">
+        <button type="button" class="cdot on" data-i="0" aria-label="第 1 張：竹林聚光"></button>
+        <button type="button" class="cdot" data-i="1" aria-label="第 2 張：換件新衣服"></button>
+        <button type="button" class="cdot" data-i="2" aria-label="第 3 張：迷信裡打轉"></button>
+        <button type="button" class="cdot" data-i="3" aria-label="第 4 張：彎路被困"></button>
+        <button type="button" class="cdot" data-i="4" aria-label="第 5 張：天線"></button>
+        <button type="button" class="cdot" data-i="5" aria-label="第 6 張：點燃內心的光"></button>
+        <button type="button" class="cdot" data-i="6" aria-label="第 7 張：真心熱愛"></button>
+        <button type="button" class="cdot" data-i="7" aria-label="第 8 張：知命掌運"></button>
+        </div>
+        <button class="car-btn" id="nextBtn" type="button" aria-label="下一張">›</button>
+        <span class="car-count" id="carCount">1 / 8</span>
+      </div>
+    </div>
+    <div class="lyric" id="lyric">
+      <h2>〈知命才能掌運〉</h2>
+      <p class="sub">姓名學 Rap · Suno 創作 · by <span class="nw">@bymway7</span></p>
+      <audio id="audio" class="audio" src="song.mp3" controls preload="metadata"></audio>
+      <div class="ktv-controls">
+        <button class="btn" id="playBtn" type="button">▶ 播放跟著唱</button>
+        <button class="btn ghost sm" id="rewindBtn" type="button">↺ 從頭</button>
+        <span class="ktv-time" id="ktvTime">0:00 / 2:56</span>
+      </div>
+      <p class="ktv-hint">按播放，歌詞就跟著音樂走；暫停、快轉、點任一句歌詞，都會自動對上，不用再按兩次。</p>
+      <div class="ktv-box" id="ktvBox" aria-live="off"></div>
+      <div class="copy-row"><button class="btn ghost" id="copyLyric" type="button">複製歌詞</button><a class="btn ghost" href="song.lrc" download="知命才能掌運.lrc">下載 LRC</a></div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="big">知命，才能掌運。<br>不用改名換姓，只要正知正見。</p>
+    <ul>
+      <li>本網頁由 Muse AI 製作</li>
+      <li>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></li>
+      <li>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></li>
+      <li><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var LINES=[["別以為換個名字就能開外掛",4.96,7.2,0],["聽清楚，這不是神話，是老祖宗的密碼",7.2,10.04,0],["Check it out!",10.04,19.36,0],["滿街的人都在急著問命運",19.36,21.52,0],["轉筆劃開五星",21.52,22.52,0],["總想一步登天超級近",22.52,23.94,0],["一改身份，人生立馬就開掛",23.94,26.54,0],["陳龍老師三十五年，偏偏不幫你改名",26.54,28.92,0],["為什麼？因為那叫換件新衣服",28.92,31.32,0],["身材體脂沒變，穿再緊也裝不出",31.32,33.8,0],["你心裡不認同",33.8,34.96,0],["只想要修飾外表",34.96,36.32,0],["隨便亂動符號",36.32,37.4,0],["最後只把詞唱給搞笑",37.4,38.88,0],["從你落地的低聲哭",38.88,40.04,0],["頻率就已經酷",40.04,41.34,0],["主席包在公正",41.34,42.32,0],["那是血蠻流下的陰震",42.32,43.76,0],["別在迷信裡打轉，撞得頭破血流",43.76,45.94,0],["流著門學問教詩人",45.94,47.36,0],["在你看頭人心河流",47.36,48.74,0],["沒有不能用的人",48.74,49.98,0],["只有不會用的人",49.98,51.16,0],["把對的人放在對的崗位",51.16,52.9,0],["才叫正學問",52.9,53.74,0],["少走人生的彎路，別再原地被困",53.74,56.18,0],["聽到這個聲音",56.18,57.44,0],["這是智慧的靈魂",57.44,58.92,0],["才能掌運，何必到處求籤！",58.92,61.5,1],["生來的名字，就是你今生的天線",61.5,63.92,0],["不用改名換姓",63.92,65.16,0],["只要正知正見",65.16,66.42,0],["看清這張地圖，把今生徹底改變",66.42,68.8,0],["知命才能掌運，點燃內心的光",68.8,73.64,0],["三十五年的初心，為你指明方向",73.64,78.58,0],["老外取中文名，到底靈不靈？",78.58,81.44,1],["關鍵在於他心中",81.44,82.64,0],["有沒有這份共情",82.64,84.02,0],["如果是真心熱愛，用得順手習慣",84.02,86.54,0],["那頻率自然接軌",86.54,87.58,0],["不會變成一團混亂",87.58,89.02,0],["要是硬把穿破，放下特朗",89.02,90.54,0],["磁場顯忽不定，解讀自然會犯錯",90.54,94.3,0],["做老師的肩膀",94.3,95.34,0],["養康的註針到誘惑",95.34,96.7,0],["本人為了賺點塊錢",96.7,97.82,0],["把初心全當煙火",97.82,99.22,0],["老祖宗留下來的瑰寶",99.22,100.62,0],["不是拿來恐嚇",100.62,101.7,0],["是讓你認清自己",101.7,102.7,0],["活出最硬的性格",102.7,104.36,0],["在迷茫嗎？",104.36,106.62,1],["抱怨名字不好，還是命運多舛？",106.62,108.96,0],["記住，衣服隨你換，骨氣自己建",108.96,111.44,0],["頻率調對了，當下就是起點……",111.44,123.32,0],["才能掌運，何必到處求籤！",123.32,126.06,1],["生來的名字，就是你今生的天線",126.06,128.46,0],["不用改名換姓",128.46,129.7,0],["只要正知正見",129.7,130.96,0],["看清這張地圖，把今生徹底改變",130.96,133.4,0],["知命才能掌運，點燃內心的光",133.4,138.3,0],["三十五年的初心，為你指明方向",138.3,143.22,0],["正見",143.22,145.66,1],["知命、掌運。",145.66,151.86,0],["老祖宗的機會",151.86,152.8,0],["四里罕見共鳴",152.8,156.46,0],["This is the true nameology",156.46,161.04,0],["Peace",161.04,162.86,0],["證明在哪",162.86,176.45,0]];
+var DUR=176.45;
+var LYRIC_TEXT="別以為換個名字就能開外掛\n聽清楚，這不是神話，是老祖宗的密碼\nCheck it out!\n滿街的人都在急著問命運\n轉筆劃開五星\n總想一步登天超級近\n一改身份，人生立馬就開掛\n陳龍老師三十五年，偏偏不幫你改名\n為什麼？因為那叫換件新衣服\n身材體脂沒變，穿再緊也裝不出\n你心裡不認同\n只想要修飾外表\n隨便亂動符號\n最後只把詞唱給搞笑\n從你落地的低聲哭\n頻率就已經酷\n主席包在公正\n那是血蠻流下的陰震\n別在迷信裡打轉，撞得頭破血流\n流著門學問教詩人\n在你看頭人心河流\n沒有不能用的人\n只有不會用的人\n把對的人放在對的崗位\n才叫正學問\n少走人生的彎路，別再原地被困\n聽到這個聲音\n這是智慧的靈魂\n才能掌運，何必到處求籤！\n生來的名字，就是你今生的天線\n不用改名換姓\n只要正知正見\n看清這張地圖，把今生徹底改變\n知命才能掌運，點燃內心的光\n三十五年的初心，為你指明方向\n老外取中文名，到底靈不靈？\n關鍵在於他心中\n有沒有這份共情\n如果是真心熱愛，用得順手習慣\n那頻率自然接軌\n不會變成一團混亂\n要是硬把穿破，放下特朗\n磁場顯忽不定，解讀自然會犯錯\n做老師的肩膀\n養康的註針到誘惑\n本人為了賺點塊錢\n把初心全當煙火\n老祖宗留下來的瑰寶\n不是拿來恐嚇\n是讓你認清自己\n活出最硬的性格\n在迷茫嗎？\n抱怨名字不好，還是命運多舛？\n記住，衣服隨你換，骨氣自己建\n頻率調對了，當下就是起點……\n才能掌運，何必到處求籤！\n生來的名字，就是你今生的天線\n不用改名換姓\n只要正知正見\n看清這張地圖，把今生徹底改變\n知命才能掌運，點燃內心的光\n三十五年的初心，為你指明方向\n正見\n知命、掌運。\n老祖宗的機會\n四里罕見共鳴\nThis is the true nameology\nPeace\n證明在哪";
+var audio=document.getElementById('audio'), cur=-1, raf=0;
+var box=document.getElementById('ktvBox'), playBtn=document.getElementById('playBtn'), timeEl=document.getElementById('ktvTime');
+var els=LINES.map(function(l){var d=document.createElement('span');d.className='kl'+(l[3]?' gap':'');d.textContent=l[0];box.appendChild(d);return d;});
+function fmt(t){t=Math.max(0,t);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+function glide(to){var from=box.scrollTop,t0=performance.now(),D=450;function step(n){var k=Math.min(1,(n-t0)/D);box.scrollTop=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+function render(){var t=audio.currentTime||0,act=-1,i;for(i=0;i<LINES.length;i++){if(t>=LINES[i][1])act=i;else break;}for(i=0;i<LINES.length;i++){var p=0;if(i<act)p=100;else if(i===act){var l=LINES[i];p=Math.max(0,Math.min(100,(t-l[1])/(l[2]-l[1])*100));}els[i].style.setProperty('--p',p.toFixed(1)+'%');}if(act!==cur){if(cur>=0)els[cur].classList.remove('on');cur=act;if(act>=0){els[act].classList.add('on');glide(els[act].offsetTop-box.clientHeight/2+els[act].offsetHeight/2);}else glide(0);}timeEl.textContent=fmt(t)+' / 2:56';}
+function loop(){render();if(!audio.paused&&!audio.ended)raf=requestAnimationFrame(loop);}
+function syncBtn(){playBtn.textContent=audio.paused?'▶ 播放跟著唱':'❚❚ 暫停';}
+audio.addEventListener('play',function(){syncBtn();loop();});
+audio.addEventListener('pause',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('ended',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('seeked',render);
+audio.addEventListener('loadedmetadata',render);
+playBtn.addEventListener('click',function(){if(audio.paused){audio.play();}else{audio.pause();}});
+document.getElementById('rewindBtn').addEventListener('click',function(){audio.currentTime=0;render();});
+els.forEach(function(el,i){el.addEventListener('click',function(){audio.currentTime=LINES[i][1]+0.01;audio.play();render();});});
+document.getElementById('copyLyric').addEventListener('click',function(){var t=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LYRIC_TEXT).then(function(){t.textContent='已複製';setTimeout(function(){t.textContent='複製歌詞';},1600);});}else{t.textContent='請手動選取歌詞複製';setTimeout(function(){t.textContent='複製歌詞';},2000);}});
+render();
+/* ---- 大螢幕輪播：8 張，12 秒一張，滑鼠移上去暫停 ---- */
+var slides=Array.prototype.slice.call(document.querySelectorAll('#carView .slide'));
+var dots=Array.prototype.slice.call(document.querySelectorAll('#carDots .cdot'));
+var count=document.getElementById('carCount'), car=document.getElementById('carousel'), idx=0, timer=null;
+function show(i){idx=(i+slides.length)%slides.length;slides.forEach(function(s,j){s.classList.toggle('on',j===idx);});dots.forEach(function(d,j){d.classList.toggle('on',j===idx);});count.textContent=(idx+1)+' / '+slides.length;}
+function auto(){clearInterval(timer);timer=setInterval(function(){show(idx+1);},12000);}
+document.getElementById('prevBtn').addEventListener('click',function(){show(idx-1);auto();});
+document.getElementById('nextBtn').addEventListener('click',function(){show(idx+1);auto();});
+dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto();});});
+car.addEventListener('mouseenter',function(){clearInterval(timer);});
+car.addEventListener('mouseleave',auto);
+car.addEventListener('focusin',function(){clearInterval(timer);});
+car.addEventListener('focusout',auto);
+auto();
+})();
+</script>
+</body>
+</html>
